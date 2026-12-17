@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account · Herfect</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="22" rx="10" fill="#f38fab"/><circle cx="11" cy="15" r="2.2" fill="#fff"/><circle cx="20" cy="19" r="1.6" fill="#fff"/></svg>
+        Herfect
+      </a>
+      <nav class="nav" aria-label="Main">
+        <div class="nav-links"><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a></div>
+        <a class="btn btn-ghost btn-sm" href="admin.html" id="admin-link" hidden>Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="wrap">
+      <p class="preview-banner" data-preview hidden>
+        <b>Preview:</b> accounts are saved only in this browser for now. No email is sent, and nothing is shared with Herfect until our account system goes live.
+      </p>
+
+      <!-- Signed out -->
+      <section id="signed-out" class="narrow" hidden style="padding:0">
+        <h1 style="font-size:2.4rem">Join the waitlist</h1>
+        <p class="muted">Sign in with your email to save your spot and tell us how you'd like to buy. New here? Signing in creates your account.</p>
+        <form id="signin-form" class="panel" novalidate>
+          <div class="field">
+            <label for="signin-email">Email</label>
+            <input id="signin-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <fieldset>
+            <legend>How would you like to buy?</legend>
+            <div class="choice-row" id="signin-plans"></div>
+          </fieldset>
+          <button class="btn btn-primary" type="submit" style="width:100%">Continue</button>
+          <p class="form-error" id="signin-error" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- Signed in -->
+      <section id="signed-in" hidden style="padding:0">
+        <div class="row" style="margin-bottom:8px">
+          <h1 style="font-size:2.4rem;margin:0">Your account</h1>
+          <span class="spacer"></span>
+          <button class="btn btn-soft btn-sm" id="signout">Sign out</button>
+        </div>
+        <p class="muted" id="welcome"></p>
+
+        <div class="account-grid">
+          <form id="profile-form" class="panel" novalidate>
+            <h2 style="font-size:1.5rem">Your details</h2>
+            <div class="field">
+              <label for="p-email">Email</label>
+              <input id="p-email" type="email" disabled>
+            </div>
+            <div class="field">
+              <label for="p-name">Name <span class="hint">(optional)</span></label>
+              <input id="p-name" name="name" type="text" autocomplete="name" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="p-zip">ZIP code <span class="hint">(optional, helps us plan shipping)</span></label>
+              <input id="p-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="\d{5}">
+            </div>
+            <fieldset>
+              <legend>How would you like to buy?</legend>
+              <div class="choice-row" id="p-plans"></div>
+            </fieldset>
+            <fieldset>
+              <legend>How sour do you like it?</legend>
+              <div class="choice-row" id="p-sour"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Flavors you'd love <span class="hint">(pick any)</span></legend>
+              <div class="choice-row" id="p-flavors"></div>
+            </fieldset>
+            <div class="field">
+              <label class="choice" style="border:0;padding:0;background:none">
+                <input type="checkbox" name="marketingOptIn" id="p-optin">
+                Email me launch news and early access
+              </label>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" type="submit">Save changes</button>
+              <p class="form-error" id="profile-error" role="alert" style="margin:0"></p>
+            </div>
+          </form>
+
+          <aside class="panel">
+            <h2 style="font-size:1.3rem">Waitlist status</h2>
+            <p><span class="pill" id="status-plan"></span></p>
+            <p class="muted" id="status-since"></p>
+            <p class="muted">We'll email you when Herfect Fiber Sour Gummies launch in 2027. Joining is free and you won't be charged.</p>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+            <h3 style="font-size:1rem">Delete account</h3>
+            <p class="muted" style="font-size:.9rem">Removes your details and your place on the waitlist.</p>
+            <button class="btn btn-danger btn-sm" id="delete-account">Delete my account</button>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+      <div class="footer-row"><span>© 2026 Herfect LLC</span><a href="mailto:yuhui.hu0123@gmail.com">Contact</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/account.js"></script>
+</body>
+</html>
