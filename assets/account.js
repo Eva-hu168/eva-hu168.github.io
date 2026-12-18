@@ -3,6 +3,9 @@ import {
   currentUser, deleteAccount, isAdminEmail, saveProfile, signIn, signOut,
 } from "./store.js";
 import { formatDate, renderChoices, toast } from "./ui.js";
+import { wireShare } from "./share.js";
+
+wireShare();
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);

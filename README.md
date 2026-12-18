@@ -8,6 +8,10 @@ The Herfect Fiber Sour Gummies product site, served by GitHub Pages from `main`.
 | `account.html` | Sign in with an email, edit your details and buying preference, delete your account |
 | `admin.html` | Waitlist table for admins: search, counts, CSV export, delete |
 
+Fonts (Bricolage Grotesque, DM Sans, Caveat) are self-hosted in `assets/fonts/` under the SIL Open Font License 1.1;
+each license sits next to its font. `assets/og.png` (1200×630) is the link preview image for social shares.
+Share buttons live in `assets/share.js` and need no third-party scripts.
+
 ## Preview mode
 
 `assets/store.js` keeps accounts in the browser's `localStorage` and sets `PREVIEW = true`, which shows a banner on
